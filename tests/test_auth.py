@@ -187,4 +187,4 @@ class TestUserAuth:
             assert response_data["success"] is False, "Поле success должно быть False"
             assert "message" in response_data, "В ответе должно быть поле message"
             assert "incorrect" in response_data["message"].lower(), \
-                "Сообщение должно содержать информацию о неверных учетных данных" 
+                "Сообщение должно содержать информацию о неверных учетных данных"
