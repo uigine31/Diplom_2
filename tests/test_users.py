@@ -11,10 +11,10 @@ class TestUsers:
     @allure.feature("Информация о пользователе")
     @allure.story("Получение информации авторизованного пользователя")
     @allure.title("Получение данных пользователя")
-    def test_get_user_info_success(self, authorized_user):
+    def test_get_user_info_success(self, authorized_user_with_cleanup):
         """Тест получения информации о пользователе"""
-        api_client = authorized_user["api_client"]
-        user_data = authorized_user["user_data"]
+        api_client = authorized_user_with_cleanup["api_client"]
+        user_data = authorized_user_with_cleanup["user_data"]
         
         with allure.step("Отправка запроса на получение информации о пользователе"):
             response = api_client.get_user_info()
@@ -52,9 +52,9 @@ class TestUsers:
     @allure.feature("Обновление пользователя")
     @allure.story("Обновление информации авторизованного пользователя")
     @allure.title("Обновление данных пользователя")
-    def test_update_user_info_success(self, authorized_user):
+    def test_update_user_info_success(self, authorized_user_with_cleanup):
         """Тест обновления информации о пользователе"""
-        api_client = authorized_user["api_client"]
+        api_client = authorized_user_with_cleanup["api_client"]
         
         with allure.step("Подготовка новых данных пользователя"):
             new_user_data = {
@@ -99,4 +99,4 @@ class TestUsers:
         with allure.step("Проверка тела ответа"):
             response_data = response.json()
             assert response_data["success"] is False, "Поле success должно быть False"
-            assert "message" in response_data, "В ответе должно быть поле message" 
+            assert "message" in response_data, "В ответе должно быть поле message"

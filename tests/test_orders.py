@@ -14,9 +14,9 @@ class TestOrders:
     @allure.feature("Создание заказа")
     @allure.story("Создание заказа с авторизацией")
     @allure.title("Создание заказа авторизованным пользователем с ингредиентами")
-    def test_create_order_with_auth_success(self, authorized_user, valid_ingredient_ids):
+    def test_create_order_with_auth_success(self, authorized_user_with_cleanup, valid_ingredient_ids):
         """Тест успешного создания заказа авторизованным пользователем"""
-        api_client = authorized_user["api_client"]
+        api_client = authorized_user_with_cleanup["api_client"]
         order_data = {"ingredients": valid_ingredient_ids}
         with allure.step("Отправка запроса на создание заказа"):
             response = api_client.create_order(order_data)
@@ -50,9 +50,9 @@ class TestOrders:
     @allure.feature("Создание заказа")
     @allure.story("Создание заказа без ингредиентов")
     @allure.title("Создание заказа с пустым списком ингредиентов")
-    def test_create_order_without_ingredients(self, authorized_user, empty_ingredient_ids):
+    def test_create_order_without_ingredients(self, authorized_user_with_cleanup, empty_ingredient_ids):
         """Тест создания заказа без ингредиентов"""
-        api_client = authorized_user["api_client"]
+        api_client = authorized_user_with_cleanup["api_client"]
         order_data = {"ingredients": empty_ingredient_ids}
         with allure.step("Отправка запроса на создание заказа без ингредиентов"):
             response = api_client.create_order(order_data)
@@ -69,9 +69,9 @@ class TestOrders:
     @allure.feature("Создание заказа")
     @allure.story("Создание заказа с неверными хешами ингредиентов")
     @allure.title("Создание заказа с невалидными ID ингредиентов")
-    def test_create_order_with_invalid_ingredients(self, authorized_user, invalid_ingredient_ids):
+    def test_create_order_with_invalid_ingredients(self, authorized_user_with_cleanup, invalid_ingredient_ids):
         """Тест создания заказа с неверными хешами ингредиентов"""
-        api_client = authorized_user["api_client"]
+        api_client = authorized_user_with_cleanup["api_client"]
         order_data = {"ingredients": invalid_ingredient_ids}
         with allure.step("Отправка запроса на создание заказа с неверными хешами"):
             response = api_client.create_order(order_data)
@@ -85,9 +85,9 @@ class TestOrders:
     @allure.feature("Получение заказов")
     @allure.story("Получение заказов авторизованного пользователя")
     @allure.title("Получение списка заказов пользователя")
-    def test_get_user_orders(self, authorized_user):
+    def test_get_user_orders(self, authorized_user_with_cleanup):
         """Тест получения заказов авторизованного пользователя"""
-        api_client = authorized_user["api_client"]
+        api_client = authorized_user_with_cleanup["api_client"]
         
         with allure.step("Отправка запроса на получение заказов"):
             response = api_client.get_orders()
