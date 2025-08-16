@@ -4,6 +4,7 @@ import random
 import string
 import time
 import allure
+from data.test_data import DEFAULT_PASSWORD
 
 class UserGenerator:
     """Класс для генерации уникальных пользователей"""
@@ -28,7 +29,7 @@ class UserGenerator:
     @allure.step("Генерация пароля")
     def generate_password():
         """Генерирует пароль"""
-        return "password123"
+        return DEFAULT_PASSWORD
     
     @staticmethod
     @allure.step("Генерация данных уникального пользователя")

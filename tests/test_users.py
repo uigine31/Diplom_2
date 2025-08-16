@@ -4,6 +4,7 @@ import pytest
 import allure
 from helpers.user_generator import UserGenerator
 from config import Config
+from data.test_data import NEW_USER_DATA_STRUCTURE
 
 @allure.epic("Пользователи")
 class TestUsers:
@@ -57,10 +58,9 @@ class TestUsers:
         api_client = authorized_user_with_cleanup["api_client"]
         
         with allure.step("Подготовка новых данных пользователя"):
-            new_user_data = {
-                "name": UserGenerator.generate_unique_name(),
-                "email": UserGenerator.generate_unique_email()
-            }
+            new_user_data = NEW_USER_DATA_STRUCTURE.copy()
+            new_user_data["name"] = UserGenerator.generate_unique_name()
+            new_user_data["email"] = UserGenerator.generate_unique_email()
         
         with allure.step("Отправка запроса на обновление информации"):
             response = api_client.update_user_info(new_user_data)
@@ -84,10 +84,9 @@ class TestUsers:
     def test_update_user_info_without_auth(self, api_client):
         """Тест обновления информации о пользователе без авторизации"""
         with allure.step("Подготовка данных для обновления"):
-            new_user_data = {
-                "name": UserGenerator.generate_unique_name(),
-                "email": UserGenerator.generate_unique_email()
-            }
+            new_user_data = NEW_USER_DATA_STRUCTURE.copy()
+            new_user_data["name"] = UserGenerator.generate_unique_name()
+            new_user_data["email"] = UserGenerator.generate_unique_email()
         
         with allure.step("Отправка запроса на обновление без авторизации"):
             response = api_client.update_user_info(new_user_data)

@@ -4,7 +4,7 @@ import pytest
 import allure
 from helpers.api_client import StellarBurgersAPI
 from helpers.user_generator import UserGenerator
-from data.test_data import INVALID_ORDER_DATA_WRONG_HASH, VALID_ORDER_DATA
+from data.test_data import INVALID_ORDER_DATA_WRONG_HASH, VALID_ORDER_DATA, LOGIN_DATA_STRUCTURE, VALID_INGREDIENT_IDS_STRUCTURE
 
 @pytest.fixture
 def api_client():
@@ -47,10 +47,9 @@ def authorized_user(unique_user_data):
         assert response.status_code == 200, f"Ошибка регистрации: {response.text}"
     
     with allure.step("Авторизация пользователя"):
-        login_data = {
-            "email": unique_user_data["email"],
-            "password": unique_user_data["password"]
-        }
+        login_data = LOGIN_DATA_STRUCTURE.copy()
+        login_data["email"] = unique_user_data["email"]
+        login_data["password"] = unique_user_data["password"]
         response = api_client.login_user(login_data)
         assert response.status_code == 200, f"Ошибка авторизации: {response.text}"
         
@@ -75,10 +74,9 @@ def authorized_user_with_cleanup(unique_user_data):
         assert response.status_code == 200, f"Ошибка регистрации: {response.text}"
     
     with allure.step("Авторизация пользователя"):
-        login_data = {
-            "email": unique_user_data["email"],
-            "password": unique_user_data["password"]
-        }
+        login_data = LOGIN_DATA_STRUCTURE.copy()
+        login_data["email"] = unique_user_data["email"]
+        login_data["password"] = unique_user_data["password"]
         response = api_client.login_user(login_data)
         assert response.status_code == 200, f"Ошибка авторизации: {response.text}"
         
@@ -121,8 +119,9 @@ def valid_ingredient_ids(available_ingredients):
     """Фикстура для получения валидных id ингредиентов (минимум два)"""
     with allure.step("Получение валидных ID ингредиентов"):
         if len(available_ingredients) >= 2:
-            return [available_ingredients[0]["_id"], available_ingredients[1]["_id"]]
-        # Если ингредиентов меньше двух, возвращаем тестовые данные
+            ingredient_ids = VALID_INGREDIENT_IDS_STRUCTURE.copy()
+            ingredient_ids["ingredients"] = [available_ingredients[0]["_id"], available_ingredients[1]["_id"]]
+            return ingredient_ids["ingredients"]
         return VALID_ORDER_DATA["ingredients"]
 
 @pytest.fixture

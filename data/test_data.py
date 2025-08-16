@@ -51,6 +51,26 @@ INVALID_ORDER_DATA_WRONG_HASH = {
     "ingredients": ["invalid_hash_1", "invalid_hash_2"]
 }
 
+# Структура для логина в фикстурах
+LOGIN_DATA_STRUCTURE = {
+    "email": "",
+    "password": ""
+}
+
+# Структура для обновления пользовательских данных
+NEW_USER_DATA_STRUCTURE = {
+    "email": "",
+    "name": ""
+}
+
+# Пароль для генерации пользователей
+DEFAULT_PASSWORD = "password123"
+
+# Структура для двух валидных ID ингредиентов
+VALID_INGREDIENT_IDS_STRUCTURE = {
+    "ingredients": ["", ""]
+}
+
 # Ожидаемые ответы
 EXPECTED_RESPONSES = {
     "user_created": {
@@ -60,17 +80,14 @@ EXPECTED_RESPONSES = {
             "name": "Test User"
         }
     },
-    
     "user_already_exists": {
         "success": False,
         "message": "User already exists"
     },
-    
     "missing_field": {
         "success": False,
         "message": "Email, password and name are required fields"
     },
-    
     "login_success": {
         "success": True,
         "user": {
@@ -78,26 +95,22 @@ EXPECTED_RESPONSES = {
             "name": "Test User"
         }
     },
-    
     "login_failed": {
         "success": False,
         "message": "email or password are incorrect"
     },
-    
     "order_created": {
         "success": True,
         "order": {
             "number": None  # Будет заполнено динамически
         }
     },
-    
     "order_no_ingredients": {
         "success": False,
         "message": "Ingredient ids must be provided"
     },
-    
     "order_invalid_ingredients": {
         "success": False,
         "message": "Internal Server Error"
     }
-} 
+}

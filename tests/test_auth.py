@@ -6,7 +6,7 @@ from data.test_data import (
     VALID_USER_DATA, INVALID_USER_DATA_MISSING_EMAIL, 
     INVALID_USER_DATA_MISSING_PASSWORD, INVALID_USER_DATA_MISSING_NAME,
     VALID_LOGIN_DATA, INVALID_LOGIN_DATA_WRONG_PASSWORD, 
-    INVALID_LOGIN_DATA_WRONG_EMAIL, EXPECTED_RESPONSES
+    INVALID_LOGIN_DATA_WRONG_EMAIL, EXPECTED_RESPONSES, LOGIN_DATA_STRUCTURE
 )
 from config import Config
 
@@ -118,10 +118,9 @@ class TestUserAuth:
             assert response.status_code == Config.STATUS_CODES["success"]
         
         with allure.step("Отправка запроса на авторизацию"):
-            login_data = {
-                "email": unique_user_data["email"],
-                "password": unique_user_data["password"]
-            }
+            login_data = LOGIN_DATA_STRUCTURE.copy()
+            login_data["email"] = unique_user_data["email"]
+            login_data["password"] = unique_user_data["password"]
             response = api_client.login_user(login_data)
         
         with allure.step("Проверка статус кода"):
