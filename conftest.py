@@ -8,12 +8,14 @@ from helpers.user_generator import UserGenerator
 @pytest.fixture
 def api_client():
     """Фикстура для создания API клиента"""
-    return StellarBurgersAPI()
+    with allure.step("Создание экземпляра API клиента"):
+        return StellarBurgersAPI()
 
 @pytest.fixture
 def unique_user_data():
     """Фикстура для генерации уникальных данных пользователя"""
-    return UserGenerator.generate_unique_user_data()
+    with allure.step("Генерация уникальных данных пользователя"):
+        return UserGenerator.generate_unique_user_data()
 
 @pytest.fixture
 def registered_user(api_client, unique_user_data):
@@ -25,7 +27,8 @@ def registered_user(api_client, unique_user_data):
         # Получаем токен из ответа
         response_data = response.json()
         if response_data.get("success") and "accessToken" in response_data:
-            api_client.set_access_token(response_data["accessToken"])
+            with allure.step("Установка токена доступа для зарегистрированного пользователя"):
+                api_client.set_access_token(response_data["accessToken"])
         
         return {
             "user_data": unique_user_data,
@@ -52,7 +55,8 @@ def authorized_user(unique_user_data):
         
         response_data = response.json()
         if response_data.get("success") and "accessToken" in response_data:
-            api_client.set_access_token(response_data["accessToken"])
+            with allure.step("Установка токена доступа для авторизованного пользователя"):
+                api_client.set_access_token(response_data["accessToken"])
         
         return {
             "user_data": unique_user_data,
@@ -79,7 +83,8 @@ def authorized_user_with_cleanup(unique_user_data):
         
         response_data = response.json()
         if response_data.get("success") and "accessToken" in response_data:
-            api_client.set_access_token(response_data["accessToken"])
+            with allure.step("Установка токена доступа для пользователя"):
+                api_client.set_access_token(response_data["accessToken"])
         
         # Возвращаем пользователя и функцию для очистки
         user_info = {
@@ -113,19 +118,22 @@ def available_ingredients(api_client):
 @pytest.fixture
 def valid_ingredient_ids(available_ingredients):
     """Фикстура для получения валидных id ингредиентов (минимум два)"""
-    if len(available_ingredients) >= 2:
-        return [available_ingredients[0]["_id"], available_ingredients[1]["_id"]]
-    # Если ингредиентов меньше двух, возвращаем тестовые данные
-    from data.test_data import VALID_ORDER_DATA
-    return VALID_ORDER_DATA["ingredients"]
+    with allure.step("Получение валидных ID ингредиентов"):
+        if len(available_ingredients) >= 2:
+            return [available_ingredients[0]["_id"], available_ingredients[1]["_id"]]
+        # Если ингредиентов меньше двух, возвращаем тестовые данные
+        from data.test_data import VALID_ORDER_DATA
+        return VALID_ORDER_DATA["ingredients"]
 
 @pytest.fixture
 def empty_ingredient_ids():
     """Фикстура для пустого списка ингредиентов"""
-    return []
+    with allure.step("Создание пустого списка ингредиентов"):
+        return []
 
 @pytest.fixture
 def invalid_ingredient_ids():
     """Фикстура для невалидных id ингредиентов"""
-    from data.test_data import INVALID_ORDER_DATA_WRONG_HASH
-    return INVALID_ORDER_DATA_WRONG_HASH["ingredients"]
+    with allure.step("Получение невалидных ID ингредиентов"):
+        from data.test_data import INVALID_ORDER_DATA_WRONG_HASH
+        return INVALID_ORDER_DATA_WRONG_HASH["ingredients"]
