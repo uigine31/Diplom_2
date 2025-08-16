@@ -4,6 +4,7 @@ import pytest
 import allure
 from helpers.api_client import StellarBurgersAPI
 from helpers.user_generator import UserGenerator
+from data.test_data import INVALID_ORDER_DATA_WRONG_HASH, VALID_ORDER_DATA
 
 @pytest.fixture
 def api_client():
@@ -122,7 +123,6 @@ def valid_ingredient_ids(available_ingredients):
         if len(available_ingredients) >= 2:
             return [available_ingredients[0]["_id"], available_ingredients[1]["_id"]]
         # Если ингредиентов меньше двух, возвращаем тестовые данные
-        from data.test_data import VALID_ORDER_DATA
         return VALID_ORDER_DATA["ingredients"]
 
 @pytest.fixture
@@ -135,5 +135,4 @@ def empty_ingredient_ids():
 def invalid_ingredient_ids():
     """Фикстура для невалидных id ингредиентов"""
     with allure.step("Получение невалидных ID ингредиентов"):
-        from data.test_data import INVALID_ORDER_DATA_WRONG_HASH
         return INVALID_ORDER_DATA_WRONG_HASH["ingredients"]

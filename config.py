@@ -1,10 +1,11 @@
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
-
 class Config:
     """Конфигурация для API тестов Stellar Burgers"""
+    
+    def __init__(self):
+        load_dotenv()
     
     # Базовый URL API
     BASE_URL = "https://stellarburgers.nomoreparties.site"
@@ -35,4 +36,4 @@ class Config:
         "not_found": 404,
         "conflict": 409,
         "internal_server_error": 500
-    } 
+    }
